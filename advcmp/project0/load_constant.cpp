@@ -34,6 +34,7 @@ void emitLoadConstant(int64_t targetConstant, ProgramEmitter &emitter)
         // Emit at least one instruction.
 
         // TODO: Your Implementation Here
+        emitter.emitSlli(0);
 
         return;
     }
@@ -48,7 +49,7 @@ void emitLoadConstant(int64_t targetConstant, ProgramEmitter &emitter)
         // You can implement this case with one instruction.
 
         // TODO: Your Implementation Here
-
+        emitter.emitAddi(targetConstant);
         return;
     }
 
@@ -62,6 +63,10 @@ void emitLoadConstant(int64_t targetConstant, ProgramEmitter &emitter)
         // You can implement this case with two instructions.
 
         // TODO: Your Implementation Here
+        int64_t lower12 = static_cast<int64_t>(signExtendBits(targetBits, 12));
+        int64_t upper20 = static_cast<int64_t>(signExtendBits((targetBits >> 12) + (lower12 < 0 ? 1 : 0), 20));
+        emitter.emitLui(upper20);
+        emitter.emitAddiw(lower12);
 
         return;
     }
@@ -77,6 +82,14 @@ void emitLoadConstant(int64_t targetConstant, ProgramEmitter &emitter)
         // You can finish this case with four instructions.
 
         // TODO: Your Implementation Here
+        uint64_t chunkBits = targetBits >> trailingZeroBits;
+        int64_t lower12 = static_cast<int64_t>(signExtendBits(chunkBits, 12));
+        int64_t upper20 = static_cast<int64_t>(signExtendBits((chunkBits >> 12) + (lower12 < 0 ? 1 : 0), 20));
+
+        emitter.emitLui(upper20);
+        emitter.emitAddiw(lower12);
+        emitter.emitSlli(32);
+        emitter.emitSrli(32 - trailingZeroBits);
 
         return;
     }

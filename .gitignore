@@ -1,0 +1,3 @@
+# Build artifacts
+*.o
+advcmp/project0/load_constant
