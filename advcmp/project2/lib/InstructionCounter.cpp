@@ -10,8 +10,11 @@ using namespace llvm;
 PreservedAnalyses InstructionCounter::run(Function &F,
                                           FunctionAnalysisManager &FAM) {
   //******************************** ASSIGNMENT ********************************
-  // TODO: Your Implementation Here
-
+  for (BasicBlock &BB : F) {
+    for (Instruction &I : BB) {
+      ++InstructionCounter[I.getOpcodeName()];
+    }
+  }
   //****************************** ASSIGNMENT END ******************************
 
   errs() << "Instruction hit counts\n";
